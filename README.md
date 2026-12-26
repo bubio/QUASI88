@@ -6,11 +6,10 @@
 
 QUASI88 is a powerful and highly compatible PC-8801 emulator, originally created by Shozo Fukunaga. This version is a multi-platform port based on SDL2, providing a modern experience across macOS, Windows, and Linux.
 
-![Maintenance Mode](https://img.shields.io/badge/status-maintenance%20mode-yellow)
-
 > **Maintenance mode:** This project is no longer under active development. Bug fixes and compatibility updates may still be made, but new features are not planned. Issues and pull requests may be reviewed slowly.
 
 <p align="center">
+  <img src="https://img.shields.io/badge/status-maintenance%20mode-yellow" alt="Maintenance Mode">
   <a href="https://github.com/bubio/QUASI88/releases/latest">
     <img src="https://img.shields.io/github/v/release/bubio/QUASI88" alt="Latest Release">
   </a>
