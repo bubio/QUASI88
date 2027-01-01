@@ -43,7 +43,7 @@ QUASI88 emulates various components of the PC-8801:
 
 ## Supported Platforms
 
-*   **macOS**: Universal Binary (Apple Silicon & Intel), Standalone `.dmg`.
+*   **macOS**: Separate builds for Apple Silicon and Intel. Standalone `.zip` packages.
 *   **Windows**: x64, x86, and ARM64. Portable `.zip` packages.
 *   **Linux**: x86_64 and arm64. **AppImage** (Standalone), `.deb`, and `.rpm`.
 *   **Raspberry Pi**: armhf (32-bit) `.deb` packages.
@@ -55,7 +55,7 @@ QUASI88 emulates various components of the PC-8801:
 Download the latest version for your platform from the [Releases](https://github.com/bubio/QUASI88/releases) page.
 
 *   **Windows**: Just extract the `.zip` file and double-click **`QUASI88.exe`**. No installation or command line required!
-*   **macOS**: Open the `.dmg` and copy `QUASI88.app` to your Applications folder.
+*   **macOS**: Extract `QUASI88_macOS_apple_silicon.zip` (Apple Silicon) or `QUASI88_macOS_intel.zip` (Intel) and copy `QUASI88.app` to your Applications folder.
 *   **Linux**: 
     *   **AppImage**: Make the `.AppImage` file executable (`chmod +x`) and run it.
     *   **DEB/RPM**: Use your package manager (e.g., `sudo apt install ./QUASI88.deb`).

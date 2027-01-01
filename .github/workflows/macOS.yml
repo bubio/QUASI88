@@ -23,25 +23,34 @@ concurrency:
 
 jobs:
   build-macos:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: apple_silicon
+            runs-on: macos-26
+            cmake_arch: arm64
+          - arch: intel
+            runs-on: macos-26-intel
+            cmake_arch: x86_64
+
+    runs-on: ${{ matrix.runs-on }}
+
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Download SDL2 Framework
-        run: |
-          curl -L -o SDL2.dmg https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.dmg
-          hdiutil attach SDL2.dmg
-          cp -R /Volumes/SDL2/SDL2.framework .
-          hdiutil detach /Volumes/SDL2
+      - name: Show Xcode version
+        run: xcodebuild -version
 
       - name: Build QUASI88 macOS app
         run: |
           cmake -S. -Bbuild \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
-            -DCMAKE_FRAMEWORK_PATH=$(pwd) \
+            -DCMAKE_OSX_ARCHITECTURES=${{ matrix.cmake_arch }} \
             -DCMAKE_INSTALL_PREFIX=$(pwd)/dist \
             -DMACOSX_STANDALONE_APP_BUNDLE=ON \
             -DCPACK=ON
@@ -52,18 +61,18 @@ jobs:
         run: |
           ditto -c -k --sequesterRsrc --keepParent \
             dist/QUASI88.app \
-            QUASI88_macOS.zip
+            QUASI88_macOS_${{ matrix.arch }}.zip
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: QUASI88_macOS
-          path: QUASI88_macOS.zip
+          name: QUASI88_macOS_${{ matrix.arch }}
+          path: QUASI88_macOS_${{ matrix.arch }}.zip
 
       - name: Update Release
         if: ${{ github.event_name == 'release' && !env.ACT }}
         uses: svenstaro/upload-release-action@v2
         with:
-          file: QUASI88_macOS.zip
+          file: QUASI88_macOS_${{ matrix.arch }}.zip
           overwrite: true
           tag: ${{ github.ref_name }}
